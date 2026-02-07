@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Rubi ile Depreme Hazırlan - Çanta Ustası</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .game-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      margin-top: 30px;
+    }
+
+    .item-list {
+      width: 30%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item {
+      background-color: #ffeaa7;
+      border: 2px solid #f1c40f;
+      padding: 10px;
+      text-align: center;
+      border-radius: 8px;
+      cursor: move;
+      user-select: none;
+      font-size: 16px;
+      transition: transform 0.2s ease;
+    }
+
+    .item:hover {
+      transform: scale(1.05);
+    }
+
+    .bag-area {
+      width: 60%;
+      min-height: 400px;
+      background-image: url('../resimler/canta.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      border: 2px dashed #ccc;
+      position: relative;
+      padding: 20px;
+    }
+
+    .dropped-item {
+      position: absolute;
+      background-color: white;
+      border: 2px solid #0984e3;
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      user-select: none;
+      font-weight: bold;
+      z-index: 10;
+    }
+
+    .button-group {
+      margin-top: 30px;
+      display: flex;
+      gap: 15px;
+    }
+
+    .btn-complete,
+    .btn-reset {
+      padding: 10px 15px;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      color: white;
+      border: none;
+    }
+
+    .btn-complete {
+      background-color: #0984e3;
+    }
+
+    .btn-reset {
+      background-color: #d63031;
+    }
+                .talk-box1 {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+}
+
+
+    .answer-bubble1{
+        padding: 15px 20px;
+  border-radius: 20px;
+  font-size: 20px;
+  line-height: 1.4;
+  position: relative;
+  word-wrap: break-word;
+  max-width: 70%;
+  width: auto;
+  align-self: flex-start;
+  background-color: #0984e3;
+  color: white;
+    background-color: #0984e3;
+  color: white;
+  align-self: flex-start;
+  border-radius: 5px 20px 20px 20px;
+  float: right;
+      margin: 0 auto;
+      display: block;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      float: left;
+    }
+  .answer-bubble1::after {
+  content: '';
+  position: absolute;
+  bottom: -200px;
+  left: -10px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 10px 10px 0 0;
+  border-color: transparent transparent transparent #0984e3;
+}
+
+    .rubi-image {
+      width: 300px;
+      height: 387px;
+      margin: 0 auto;
+      display: block;
+      border-radius: 10px;
+      float: left;
+    }
+
+    
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>Rubi ile Depreme Hazırlan - ÇANTA USTASI: "Deprem Çantamı Hazırlıyorum!"</header>
+
+    <main>
+    <div id="side-menu" class="menu">
+        <div class="menu-header" onclick="toggleSubMenu('anasayfa')">Ana Sayfa</div>
+        <div id="anasayfa" class="submenu">
+          <a href="index.html">Anasayfa</a>
+        </div>
+
+        <div class="menu-header" onclick="toggleSubMenu('deprem-hakkinda')">Deprem Hakkında</div>
+        <div id="deprem-hakkinda" class="submenu">
+          <a href="dep-nedir.html">Deprem Nedir?</a>
+          <a href="dep-hazirlik.html">Depreme Hazırlık</a>
+          <a href="dep-sirasinda.html">Deprem Sırasında Neler Yapmalıyız?</a>
+          <a href="dep-sonrasinda.html">Deprem Sonrasında Neler Yapmalıyız?</a>
+        </div>
+
+        <div class="menu-header" onclick="toggleSubMenu('eglenceli-ogrenme')">Eğlenceli Öğrenme</div>
+        <div id="eglenceli-ogrenme" class="submenu">
+          <a href="fark-avcisi.html">Fark Avcısı</a>
+          <a href="dogru-mu-yanlis-mi.html">Doğru Mu Yanlış Mı?</a>
+          <a href="rubi-mini-macera.html">Rubi İle Mini Macera</a>
+          <a href="cantauygunmu.html">Çanta Ustası</a>
+          <a href="guvenli-mi.html">Güvenli Mi Değil Mi?</a>
+          <a href="kahramanin-gunlugu.html">Kahramanın Günlüğü</a>
+        </div>
+
+        <div class="menu-header" onclick="toggleSubMenu('ogretmen-ve-aile-kosesi')">Öğretmen & Aile Köşesi</div>
+        <div id="ogretmen-ve-aile-kosesi" class="submenu">
+          <a href="ogretmen-aile-kosesi.html">Nelere Dikkat Etmelidir?</a>
+          <a href="../yorumYap.html">Yorumlar</a>
+        </div>
+
+        <div class="menu-header" onclick="toggleSubMenu('hakkimizda')">Hakkımızda</div>
+        <div id="hakkimizda" class="submenu">
+          <a href="hakkimizda.html">Hakkımızda</a>
+        </div>
+      </div>
+
+  
+      <div class="content">
+        <h2>ÇANTA USTASI: "Deprem Çantamı Hazırlıyorum!"</h2>
+    
+        <main>
+      <div style="text-align: center; margin-bottom: 20px;">
+        <img src="resimler/duzrakun (2).png" alt="Rubi" class="rubi-image">
+
+        </div>
+        <div class="talk-box1">
+          <div class="answer-bubble1">Acil durum çantası hazırlamak mı? En sevdiğim şeylerden biri! Haydi birlikte doğru eşyaları seçelim. Ama dikkat, kitap ya da makas depremde işe yaramaz!</div>
+        </div>
+
+                <div class="spacer"></div>
+
+</main>
+
+        
+        <div class="spacer"></div>
+
+      
+        <div class="game-container">
+        
+          <div class="item-list" id="itemList">
+            <div class="item-list" id="itemList" ondragover="allowDrop(event)" ondrop="dropOutside(event)"></div>
+            <div draggable="true" ondragstart="drag(event)" class="item">Su Şişesi</div>
+            <div draggable="true" ondragstart="drag(event)" class="item">El Feneri</div>
+            <div draggable="true" ondragstart="drag(event)" class="item">Düdük</div>
+            <div draggable="true" ondragstart="drag(event)" class="item">Makas</div>
+            <div draggable="true" ondragstart="drag(event)" class="item">Pansuman Seti</div>
+            <div draggable="true" ondragstart="drag(event)" class="item">Tişört</div>
+            <div draggable="true" ondragstart="drag(event)" class="item">Cam Kavanoz</div>
+            <div draggable="true" ondragstart="drag(event)" class="item">Çikolata</div>
+            <div draggable="true" ondragstart="drag(event)" class="item">Kitap</div>
+            <div draggable="true" ondragstart="drag(event)" class="item">Süt</div>
+          </div>
+
+        
+          <div class="bag-area" id="bagArea" ondragover="allowDrop(event)" ondrop="drop(event)">
+            <h3>Deprem Çantası</h3>
+
+          </div>
+        </div>
+
+        
+        <div class="button-group">
+          <button onclick="history.back()">⬅️ Geri Dön</button>
+          <button class="btn-complete" onclick="checkAnswers()" id="completeBtn">Tamamlandı</button>
+          <button class="btn-reset" onclick="resetGame()">Sıfırla</button>
+          <button onclick="window.location.href='../guvenli-mi.html'">➡️ İlerle</button>
+        </div>
+      </div>
+
+      
+    </main>
+
+
+        <footer>
+     <p> Rubi İle Depreme Hazırlan, çocuklara depremi öğretmek için hazırlanmış eğitici bir web sitesidir. Amacımız, deprem öncesinde, anında ve sonrasında doğru hareket etmeyi eğlenceli ve anlaşılır bir şekilde anlatmaktır.</p>
+
+     <p>Bu sitede yer alan içerikler, uzun araştırmalar doğrultusunda çocuklara uygun olarak sadeleştirilmiştir.</p>
+
+     <p>Sitemiz, çocukların afet bilincini geliştirmesi için güvenli ve eğitici içerikler sunar. Lütfen siz de çocuklarınızla birlikte içerikleri keşfedin!</p>
+        <div class="spacer"></div>
+
+     <p>Bize yazmak istersen: bilgi@rubiiledepremehazırlan.com</p>
+        <div class="spacer"></div>
+     <p>Bizi sosyal medyada takip edin:  </p>
+
+     <p>📘 Facebook /rubiiledepremehazırlan</p>
+     <p>📸 Instagram @rubiiledepremehazırlan</p>
+     <p>🎥 YouTube /rubiiledepremehazırlan</p>
+           <div class="spacer"></div>
+     <p>© 2025 Rubi İle Depreme Hazırlan. Tüm hakları saklıdır. İçerikler izinsiz kopyalanamaz veya çoğaltılamaz.</p>
+    </footer>
+      
+
+  <script>
+
+    const correctItems = ["Su Şişesi", "El Feneri", "Düdük", "Pansuman Seti", "Tişört", "Çikolata"];
+
+    let draggedItem = null;
+
+    function drag(event) {
+      draggedItem = event.target;
+      event.dataTransfer.setData("text/plain", event.target.textContent);
+      event.dataTransfer.effectAllowed = "move";
+    }
+
+    function allowDrop(event) {
+      event.preventDefault();
+    }
+
+    function drop(event) {
+      event.preventDefault();
+      const data = event.dataTransfer.getData("text/plain");
+      const bag = document.getElementById("bagArea");
+
+     
+      if ([...bag.querySelectorAll(".dropped-item")].some(el => el.textContent === data)) return;
+
+     
+      const itemDiv = document.createElement("div");
+      itemDiv.textContent = data;
+      itemDiv.classList.add("dropped-item");
+      itemDiv.draggable = true;
+      itemDiv.setAttribute("ondragstart", "dragBagItem(event)");
+      itemDiv.style.left = `${event.layerX}px`;
+      itemDiv.style.top = `${event.layerY}px`;
+
+      bag.appendChild(itemDiv);
+
+    
+      if (draggedItem && draggedItem.parentNode) {
+        draggedItem.parentNode.removeChild(draggedItem);
+      }
+    }
+
+    function dragBagItem(event) {
+      event.dataTransfer.setData("text/plain", event.target.textContent);
+      event.dataTransfer.setData("origin", "bag");
+      event.dataTransfer.effectAllowed = "move";
+    }
+
+    function resetGame() {
+      const bag = document.getElementById("bagArea");
+      const originalList = document.getElementById("itemList");
+
+      
+      while (bag.children.length > 1) {
+        const child = bag.children[1];
+        const itemName = child.textContent;
+
+        const newItem = document.createElement("div");
+        newItem.className = "item";
+        newItem.draggable = true;
+        newItem.setAttribute("ondragstart", "drag(event)");
+        newItem.textContent = itemName;
+
+        originalList.appendChild(newItem);
+        child.remove();
+      }
+
+      
+      document.getElementById("completeBtn").innerHTML = "Tamamlandı";
+      document.getElementById("completeBtn").style.backgroundColor = "#0984e3";
+    }
+
+    function checkAnswers() {
+      const bag = document.getElementById("bagArea");
+      const itemsInBag = Array.from(bag.querySelectorAll(".dropped-item")).map(el => el.textContent.trim());
+
+  
+      const allCorrect = correctItems.every(item => itemsInBag.includes(item));
+      const extraItems = itemsInBag.filter(item => !correctItems.includes(item));
+
+      if (allCorrect && extraItems.length === 0) {
+        alert("🎉 Tebrikler! Tüm doğru eşyaları çantana koydun!");
+        document.getElementById("completeBtn").innerHTML = "Tamamlandı ✅";
+        document.getElementById("completeBtn").style.backgroundColor = "#00b894";
+      } else if (!allCorrect) {
+        alert("❗ Bazı eksik eşyalar var. Lütfen tamamla.");
+      } else {
+        alert("❌ Yanlış eşyalar da çantanda. Onları çıkar!");
+      }
+    }
+    function toggleSubMenu(id) {
+  const subMenu = document.getElementById(id);
+  const allSubMenus = document.querySelectorAll('.submenu');
+
+ 
+  allSubMenus.forEach(el => {
+    if (el.id !== id) {
+      el.style.display = 'none';
+    }
+  });
+
+
+  subMenu.style.display = subMenu.style.display === "block" ? "none" : "block";
+}
+function toggleVideo() {
+  const videoContainer = document.getElementById("video-container");
+  if (videoContainer.style.display === "none" || videoContainer.style.display === "") {
+    videoContainer.style.display = "block";
+  } else {
+    videoContainer.style.display = "none";
+  }
+}
+function markAsCompleted() {
+  const completedText = document.getElementById("completed-text");
+  if (completedText) {
+    completedText.style.display = "block";
+  }
+}
+function handleClick(e, side) {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+}
+  </script>
+
+
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Rubi ile Depreme Hazırlan - Öğretmen & Aile Köşesi</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+   
+    .main-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      align-items: flex-start;
+    }
+
+   
+    .maskot-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 300px;
+      float: left;
+      margin-right: 20px;
+    }
+
+    .rubi-image {
+      width: 300px;
+      height: auto;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .talk-box1 {
+      width: 100%;
+    }
+
+    .answer-bubble1 {
+      max-width: 100%;
+      padding: 15px 20px;
+      border-radius: 20px;
+      font-size: 20px;
+      line-height: 1.4;
+      background-color: #0984e3;
+      color: white;
+      position: relative;
+      word-wrap: break-word;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .answer-bubble1::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: 10px;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 0 10px 10px 0;
+      border-color: transparent #0984e3 transparent transparent;
+    }
+
+   
+    .advice-container {
+      flex: 1;
+      min-width: 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .advice-box {
+      background-color: #f1f2f6;
+      border-left: 5px solid #0984e3;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 1.5;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .advice-box small {
+      display: block;
+      margin-top: 10px;
+      font-size: 14px;
+      color: #2d3436;
+    }
+
+    .rubi-message {
+      margin-top: 40px;
+      background-color: #dfe6e9;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      font-style: italic;
+      font-size: 18px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .main-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.maskot-column {
+  width: 300px;
+  float: left;
+  margin-right: 20px;
+}
+
+.answer-bubble1::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 10px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 10px 10px 0;
+  border-color: transparent #ffffff transparent transparent;
+}
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>Rubi ile Depreme Hazırlan - Öğretmen & Aile Köşesi</header>
+
+  <main>
+ 
+    <div id="side-menu" class="menu">
+      <div class="menu-header" onclick="toggleSubMenu('anasayfa')">Ana Sayfa</div>
+      <div id="anasayfa" class="submenu">
+        <a href="../index.html">Anasayfa</a>
+      </div>
+
+      <div class="menu-header" onclick="toggleSubMenu('deprem-hakkinda')">Deprem Hakkında</div>
+      <div id="deprem-hakkinda" class="submenu">
+        <a href="../dep-nedir.html">Deprem Nedir?</a>
+        <a href="#">Depreme Hazırlık</a>
+        <a href="../dep-sirasinda.html">Deprem Sırasında Neler Yapmalıyız?</a>
+        <a href="../dep-sonrasinda.html">Deprem Sonrasında Neler Yapmalıyız?</a>
+      </div>
+
+      <div class="menu-header" onclick="toggleSubMenu('eglenceli-ogrenme')">Eğlenceli Öğrenme</div>
+      <div id="eglenceli-ogrenme" class="submenu">
+        <a href="#">Fark Avcısı</a>
+        <a href="../dogru-mu-yanlis-mi.html">Doğru Mu Yanlış Mı?</a>
+        <a href="../rubi-mini-macera.html">Rubi İle Mini Macera</a>
+        <a href="../cantauygunmu.html">Çanta Ustası</a>
+        <a href="../guvenli-mi.html">Güvenli Mi Değil Mi?</a>
+        <a href="../kahramanin-gunlugu.html">Kahramanın Günlüğü</a>
+      </div>
+
+      <div class="menu-header" onclick="toggleSubMenu('ogretmen-ve-aile-kosesi')">Öğretmen & Aile Köşesi</div>
+      <div id="ogretmen-ve-aile-kosesi" class="submenu">
+        <a href="ogretmen-aile-kosesi.html">Nelere Dikkat Etmelidir?</a>
+        <a href="../yorumYap.html">Yorumlar</a>
+      </div>
+
+      <div class="menu-header" onclick="toggleSubMenu('hakkimizda')">Hakkımızda</div>
+      <div id="hakkimizda" class="submenu">
+        <a href="../hakkimizda.html">Hakkımızda</a>
+      </div>
+    </div>
+
+
+     
+      <div class="content">
+        <h2>Nelere Dikkat Etmelidir?</h2>
+    
+        <main>
+      <div style="text-align: center; margin-bottom: 20px;">
+        <img src="resimler/duzrakun (2).png" alt="Rubi" class="rubi-image">
+
+        </div>
+        <div class="talk-box1">
+          <div class="answer-bubble1">Merhaba büyükler! Ben Rubi! Çocuklarımızın deprem konusunda bilinçli ve güçlü hissetmeleri için birlikte çalışalım. İşte size minik ama çok önemli 10 önerim!</div>
+    
+                <div class="spacer"></div>
+                </main>
+
+      
+        <div class="advice-container">
+          <div class="advice-box">🧠 Korkutmadan Bilgilendirin<br><small>"Depremi bir canavar gibi anlatmayın!"<br>Deprem doğanın bir hareketidir. Çocuklara sade, gerçekçi ve yaşlarına uygun şekilde anlatın. Korkutmadan bilgi vermek en etkili yoldur.</small></div>
+
+          <div class="advice-box">🎲 Oyunla Öğretin<br><small>"Oyun oynayarak öğrenmek süperdir!"<br>Deprem çantası hazırlama oyunları, güvenli yer bulma yarışmaları gibi etkinliklerle çocuklara bilgileri eğlenerek öğretin. Bu yöntem öğrenmeyi kalıcı kılar.</small></div>
+
+          <div class="advice-box">🧸 Duygularını Dinleyin<br><small>"Konuşmak iyi gelir!"<br>Deprem hakkında konuşmak isteyen çocuğu dinleyin. Korkmuş olabilir. Duygularını ifade etmesine fırsat verin ve ona güvende olduğunu hissettirin.</small></div>
+
+          <div class="advice-box">📚 Kitaplar ve Hikâyeler Kullanın<br><small>"Birlikte bir deprem hikâyesi okuyalım mı?"<br>Depremi anlatan çocuk kitapları ya da Rubi’nin hikâyeleri gibi içerikler, soyut kavramları somutlaştırır ve empati geliştirmeye yardımcı olur.</small></div>
+
+          <div class="advice-box">🏠 Ailece Tatbikat Yapın<br><small>"Hazırlıklı olmak süper kahraman işi!"<br>Evde deprem tatbikatları yapın. Güvenli alanları birlikte bulun, eğil-kapan-tutun hareketini deneyin. Pratik yapmak güven kazandırır.</small></div>
+
+          <div class="advice-box">🎒 Kendi Çantasını Hazırlamasına İzin Verin<br><small>"Bu senin süper kahraman çantan!"<br>Deprem çantasını birlikte hazırlayın. Sevdiği bir oyuncak, el feneri, su, atıştırmalık eklemesi onu hem motive eder hem de güvende hissettirir.</small></div>
+
+          <div class="advice-box">🧑‍🏫 Okul – Aile İş Birliği<br><small>"Birlikte daha güçlüyüz!"<br>Aileler ve öğretmenler birlikte hareket ederse, çocuk daha fazla güven hisseder. Okulda yapılan deprem eğitimlerini evde de destekleyin.</small></div>
+
+          <div class="advice-box">🚫 Yanlış Bilgilerden Koruyun<br><small>"İnternette her bilgi doğru olmayabilir."<br>Televizyon ve sosyal medyada yanlış, korkutucu bilgiler olabilir. Çocuklar bu tür içeriklere maruz kalmasın, doğru kaynakları siz yönetin.</small></div>
+
+          <div class="advice-box">💪 Rol Model Olun<br><small>"Sen sakinsen, o da sakin olur!"<br>Deprem anında ve sonrasında siz ne kadar sakin davranırsanız çocuk da sizden örnek alır. Güven veren davranışlar sergileyin.</small></div>
+
+          <div class="advice-box">🌈 Umut ve Dayanışmayı Aşılayın<br><small>"Depremler olur, ama biz birbirimize destek oluruz!"<br>Çocuklara yardımseverliği, dayanışmayı ve birlikte başa çıkma gücünü anlatın. Bu duygular onları daha dirençli bireyler yapar.</small></div>
+
+          <div class="rubi-message">
+            🦝 Rubi der ki:<br>
+            “Sizler çocukların ilk kahramanlarısınız! Bilgi, anlayış ve sevgiyle onların deprem karşısında güçlü hissetmesini sağlayabilirsiniz. Haydi el ele, birlikte hazır olalım!”
+          </div>
+                <div class="button-group">
+        <button onclick="history.back()">⬅️ Geri Dön</button>
+        <button onclick="window.location.href='yorumYap.html'">➡️ İlerle</button>
+      </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+        <footer>
+     <p> Rubi İle Depreme Hazırlan, çocuklara depremi öğretmek için hazırlanmış eğitici bir web sitesidir. Amacımız, deprem öncesinde, anında ve sonrasında doğru hareket etmeyi eğlenceli ve anlaşılır bir şekilde anlatmaktır.</p>
+
+     <p>Bu sitede yer alan içerikler, uzun araştırmalar doğrultusunda çocuklara uygun olarak sadeleştirilmiştir.</p>
+
+     <p>Sitemiz, çocukların afet bilincini geliştirmesi için güvenli ve eğitici içerikler sunar. Lütfen siz de çocuklarınızla birlikte içerikleri keşfedin!</p>
+        <div class="spacer"></div>
+
+     <p>Bize yazmak istersen: bilgi@rubiiledepremehazırlan.com</p>
+        <div class="spacer"></div>
+     <p>Bizi sosyal medyada takip edin:  </p>
+
+     <p>📘 Facebook /rubiiledepremehazırlan</p>
+     <p>📸 Instagram @rubiiledepremehazırlan</p>
+     <p>🎥 YouTube /rubiiledepremehazırlan</p>
+           <div class="spacer"></div>
+     <p>© 2025 Rubi İle Depreme Hazırlan. Tüm hakları saklıdır. İçerikler izinsiz kopyalanamaz veya çoğaltılamaz.</p>
+    </footer>
+</div>
+
+
+<script>
+  function toggleSubMenu(id) {
+    const submenu = document.getElementById(id);
+    if (submenu.style.display === "block") {
+      submenu.style.display = "none";
+    } else {
+      
+      document.querySelectorAll(".submenu").forEach(sm => sm.style.display = "none");
+   
+      submenu.style.display = "block";
+    }
+  }
+
+
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".submenu").forEach(sm => sm.style.display = "none");
+  });
+</script>
+
+<script src="../js/script.js"></script>
+
+</body>
+</html>

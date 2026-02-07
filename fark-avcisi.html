@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Rubi ile Depreme Hazırlan - Fark Avcısı</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    
+    .rubi-image {
+      width: 300px;
+      height: 387px;
+      margin: 0 auto;
+      display: block;
+      border-radius: 10px;
+      float: left;
+    }
+
+    .speech-bubble {
+      max-width: 200px;
+      margin-top: 10px;
+      position: relative;
+      float: right;
+    }
+
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: -20px;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 10px 10px 10px 0;
+      border-color: transparent #ffffff transparent transparent;
+      left: 100%;
+      top: 20px;
+      border-left: none;
+      border-right: 10px solid #fff;
+      box-shadow: 0 5px 5px rgba(0,0,0,0.1);
+    }
+
+    .game-area {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 40px;
+      position: relative;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: auto;
+      cursor: pointer;
+      border: 2px solid #ddd;
+      transition: transform 0.2s ease;
+    }
+
+    .photo-box img:hover {
+      transform: scale(1.02);
+    }
+
+    .marker-green {
+      position: absolute;
+      background-color: green;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      z-index: 10;
+      transform: translate(-50%, -50%);
+      color: white;
+      font-weight: bold;
+      text-align: center;
+      line-height: 30px;
+      font-size: 20px;
+    }
+
+    .marker-red {
+      position: absolute;
+      background-color: red;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      z-index: 10;
+      transform: translate(-50%, -50%);
+      color: white;
+      font-weight: bold;
+      text-align: center;
+      line-height: 30px;
+      font-size: 20px;
+    }
+
+    .game-buttons {
+      margin-top: 30px;
+      display: flex;
+      gap: 15px;
+    }
+
+    .game-buttons button {
+      padding: 10px 15px;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .btn-complete {
+      background-color: #0984e3;
+      color: white;
+    }
+
+    .btn-reset {
+      background-color: #d63031;
+      color: white;
+    }
+
+    .talk-box1 {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+}
+
+
+    .answer-bubble1{
+        padding: 15px 20px;
+  border-radius: 20px;
+  font-size: 20px;
+  line-height: 1.4;
+  position: relative;
+  word-wrap: break-word;
+  max-width: 70%;
+  width: auto;
+  align-self: flex-start;
+  background-color: #0984e3;
+  color: white;
+    background-color: #0984e3;
+  color: white;
+  align-self: flex-start;
+  border-radius: 5px 20px 20px 20px;
+  float: right;
+      margin: 0 auto;
+      display: block;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      float: left;
+    }
+  .answer-bubble1::after {
+  content: '';
+  position: absolute;
+  bottom: -200px;
+  left: -10px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 10px 10px 0 0;
+  border-color: transparent transparent transparent #0984e3;
+}
+    .btn-reset {
+      background-color: #d63031;
+      color: white;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>Rubi ile Depreme Hazırlan -🕵️‍♀️ FARK AVCISI: "İki Fotoğraf Arasındaki 7 Farkı Bul!"</header>
+
+    <main>
+      
+      <div id="side-menu" class="menu">
+        <div class="menu-header" onclick="toggleSubMenu('anasayfa')">Ana Sayfa</div>
+        <div id="anasayfa" class="submenu">
+          <a href="../index.html">Anasayfa</a>
+        </div>
+
+        <div class="menu-header" onclick="toggleSubMenu('deprem-hakkinda')">Deprem Hakkında</div>
+        <div id="deprem-hakkinda" class="submenu">
+          <a href="../dep-nedir.html">Deprem Nedir?</a>
+          <a href="#">Depreme Hazırlık</a>
+          <a href="../dep-sirasinda.html">Deprem Sırasında Neler Yapmalıyız?</a>
+          <a href="../dep-sonrasinda.html">Deprem Sonrasında Neler Yapmalıyız?</a>
+        </div>
+
+        <div class="menu-header" onclick="toggleSubMenu('eglenceli-ogrenme')">Eğlenceli Öğrenme</div>
+        <div id="eglenceli-ogrenme" class="submenu">
+          <a href="#">Fark Avcısı</a>
+          <a href="../dogru-mu-yanlis-mi.html">Doğru Mu Yanlış Mı?</a>
+          <a href="../rubi-mini-macera.html">Rubi İle Mini Macera</a>
+          <a href="../cantauygunmu.html">Çanta Ustası</a>
+          <a href="../guvenli-mi.html">Güvenli Mi Değil Mi?</a>
+          <a href="../kahramanin-gunlugu.html">Kahramanın Günlüğü</a>
+        </div>
+
+
+                <div class="menu-header" onclick="toggleSubMenu('ogretmen-ve-aile-kosesi')">Öğretmen & Aile Köşesi</div>
+        <div id="ogretmen-ve-aile-kosesi" class="submenu">
+          <a href="ogretmen-aile-kosesi.html">Nelere Dikkat Etmelidir?</a>
+          <a href="../yorumYap.html">Yorumlar</a>
+        </div>
+
+        <div class="menu-header" onclick="toggleSubMenu('hakkimizda')">Hakkımızda</div>
+        <div id="hakkimizda" class="submenu">
+          <a href="../hakkimizda.html">Hakkımızda</a>
+        </div>
+      </div>
+
+     
+      <div class="content">
+        <h2>FARK AVCISI: "İki Fotoğraf Arasındaki 7 Farkı Bul!"</h2>
+
+
+        <main>        
+    
+        <div style="text-align: center; margin-bottom: 20px;">
+        <img src="resimler/duzrakun (2).png" alt="Rubi" class="rubi-image">
+
+        </div>
+        <div class="talk-box1">
+          <div class="answer-bubble1">Hey hey! Bak bakalım bu iki fotoğrafta neler farklı? Gözlerini dört aç! Ben Rubi, minik bir deprem dedektifi oldum. Hadi birlikte 7 farkı yakalayalım!</div>
+        </div>
+
+        <div class="spacer"></div>
+        </main>
+
+
+      
+        <div class="game-area" id="gameArea">
+          <div class="photo-box">
+            <img src="resimler/farkavcisi.png" alt="Fotoğraf 1" id="leftImage">
+          </div>
+          <div class="photo-box">
+            <img src="resimler/farkavcisi2.png" alt="Fotoğraf 1" id="Image">
+          </div>
+        </div>
+
+       
+<div class="button-group">
+  <button onclick="history.back()">⬅️ Geri Dön</button>
+          <button class="btn-complete" onclick="checkAnswers()" id="completeBtn">Tamamlandı</button>
+          <button class="btn-reset" onclick="resetGame()">Sıfırla</button>
+  <button onclick="window.location.href='../dogru-mu-yanlis-mi.html'">➡️ İlerle</button>
+</div>
+        </div>
+      </div>
+    </main>
+
+        <footer>
+     <p> Rubi İle Depreme Hazırlan, çocuklara depremi öğretmek için hazırlanmış eğitici bir web sitesidir. Amacımız, deprem öncesinde, anında ve sonrasında doğru hareket etmeyi eğlenceli ve anlaşılır bir şekilde anlatmaktır.</p>
+
+     <p>Bu sitede yer alan içerikler, uzun araştırmalar doğrultusunda çocuklara uygun olarak sadeleştirilmiştir.</p>
+
+     <p>Sitemiz, çocukların afet bilincini geliştirmesi için güvenli ve eğitici içerikler sunar. Lütfen siz de çocuklarınızla birlikte içerikleri keşfedin!</p>
+        <div class="spacer"></div>
+
+     <p>Bize yazmak istersen: bilgi@rubiiledepremehazırlan.com</p>
+        <div class="spacer"></div>
+     <p>Bizi sosyal medyada takip edin:  </p>
+
+     <p>📘 Facebook /rubiiledepremehazırlan</p>
+     <p>📸 Instagram @rubiiledepremehazırlan</p>
+     <p>🎥 YouTube /rubiiledepremehazırlan</p>
+           <div class="spacer"></div>
+     <p>© 2025 Rubi İle Depreme Hazırlan. Tüm hakları saklıdır. İçerikler izinsiz kopyalanamaz veya çoğaltılamaz.</p>
+    </footer>
+  </div>
+
+ <script>
+  let foundSpots = 0;
+
+  const correctSpots = [
+    { x: 150, y: 150 }, 
+    { x: 700, y: 150 },
+    { x: 300, y: 150 },
+    { x: 950, y: 150 },
+    { x: 100, y: 600 }, 
+    { x: 750, y: 600 },
+    { x: 150, y: 750 },  
+    { x: 850, y: 750 },
+    { x: 400, y: 650 },  
+    { x: 1050, y: 650 },
+    { x: 550, y: 380 }, 
+    { x: 1200, y: 380 },
+    { x: 80, y: 380 },  
+    { x: 650, y: 380 },
+  ];
+
+  function handleClick(e) {
+    const rect = document.getElementById("gameArea").getBoundingClientRect();
+    const clickX = e.clientX - rect.left;
+    const clickY = e.clientY - rect.top;
+
+    let matched = false;
+
+    for (let spot of correctSpots) {
+      if (
+        Math.abs(spot.x - clickX) < 40 &&
+        Math.abs(spot.y - clickY) < 40
+      ) {
+        addMarker(clickX, clickY, 'green');
+        foundSpots++;
+        matched = true;
+        break;
+      }
+    }
+
+    if (!matched) {
+      addMarker(clickX, clickY, 'red');
+    }
+  }
+
+  function addMarker(x, y, type) {
+    const marker = document.createElement("div");
+    marker.style.left = `${x}px`;
+    marker.style.top = `${y}px`;
+    marker.classList.add(`marker-${type}`);
+    marker.innerHTML = type === "green" ? "✔" : "✘";
+    document.getElementById("gameArea").appendChild(marker);
+  }
+
+  function checkAnswers() {
+    if (foundSpots < 14) {
+      alert("Daha fazla fark bulman gerekiyor.");
+
+    } else {
+      alert("🎉 Tebrikler! Tüm farkları buldun!");
+      const btn = document.getElementById("completeBtn");
+      btn.innerText = "Tamamlandı ✅";
+      btn.style.backgroundColor = "#00b894";
+      document.getElementById("rubiSpeech").innerText = "Tebrikler! Gerçekten dikkatliydin!";
+    }
+  }
+
+  function resetGame() {
+    const markers = document.querySelectorAll(".marker-green, .marker-red");
+    markers.forEach(m => m.remove());
+    foundSpots = 0;
+    document.getElementById("rubiSpeech").innerText = "Merhaba! Şimdi yeni bir oyun başlıyor.";
+    document.getElementById("completeBtn").innerText = "Tamamlandı";
+    document.getElementById("completeBtn").style.backgroundColor = "#0984e3";
+  }
+
+  document.getElementById("gameArea").addEventListener("click", handleClick);
+
+  
+  window.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll(".submenu").forEach(sm => sm.style.display = "none");
+  });
+
+  
+  function toggleSubMenu(id) {
+    const submenu = document.getElementById(id);
+    if (submenu.style.display === "block") {
+      submenu.style.display = "none";
+    } else {
+      document.querySelectorAll(".submenu").forEach(sm => sm.style.display = "none");
+      submenu.style.display = "block";
+    }
+  }
+</script>
+
+
+
+</body>
+</html>

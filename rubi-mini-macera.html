@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Rubi ile Depreme Hazırlan - Rubi'nin Mini Macerası</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .story-box {
+      background-color: #ffffff;
+      border: 2px solid #6192d7;
+      padding: 15px;
+      margin-top: 20px;
+      height: 600px;
+      overflow-y: auto;
+      font-size: 25px;
+      line-height: 1.6;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Kaydırma çubuğu */
+    .story-box::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .story-box::-webkit-scrollbar-thumb {
+      background-color: #1e8dbd;
+      border-radius: 4px;
+    }
+
+    .story-box::-webkit-scrollbar-track {
+      background-color: #db4b09;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .button-group button {
+      padding: 10px 15px;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .btn-back {
+      background-color: #6c757d;
+      color: white;
+    }
+
+    .btn-complete {
+      background-color: #0984e3;
+      color: white;
+    }
+
+    .btn-next {
+      background-color: #00b894;
+      color: white;
+    }
+
+            .talk-box1 {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+}
+
+
+    .answer-bubble1{
+        padding: 15px 20px;
+  border-radius: 20px;
+  font-size: 20px;
+  line-height: 1.4;
+  position: relative;
+  word-wrap: break-word;
+  max-width: 70%;
+  width: auto;
+  align-self: flex-start;
+  background-color: #0984e3;
+  color: white;
+    background-color: #0984e3;
+  color: white;
+  align-self: flex-start;
+  border-radius: 5px 20px 20px 20px;
+  float: right;
+      margin: 0 auto;
+      display: block;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      float: left;
+    }
+  .answer-bubble1::after {
+  content: '';
+  position: absolute;
+  bottom: -200px;
+  left: -10px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 10px 10px 0 0;
+  border-color: transparent transparent transparent #0984e3;
+}
+
+    .rubi-image {
+      width: 300px;
+      height: 387px;
+      margin: 0 auto;
+      display: block;
+      border-radius: 10px;
+      float: left;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>Rubi ile Depreme Hazırlan - RUBİ İLE MİNİ MACERA: "Rubi'nin Sarsıntılı Macerası"</header>
+
+    <main>
+      <div id="side-menu" class="menu">
+        <div class="menu-header" onclick="toggleSubMenu('anasayfa')">Ana Sayfa</div>
+        <div id="anasayfa" class="submenu">
+          <a href="index.html">Anasayfa</a>
+        </div>
+
+        <div class="menu-header" onclick="toggleSubMenu('deprem-hakkinda')">Deprem Hakkında</div>
+        <div id="deprem-hakkinda" class="submenu">
+          <a href="dep-nedir.html">Deprem Nedir?</a>
+          <a href="dep-hazirlik.html">Depreme Hazırlık</a>
+          <a href="dep-sirasinda.html">Deprem Sırasında Neler Yapmalıyız?</a>
+          <a href="dep-sonrasinda.html">Deprem Sonrasında Neler Yapmalıyız?</a>
+        </div>
+
+        <div class="menu-header" onclick="toggleSubMenu('eglenceli-ogrenme')">Eğlenceli Öğrenme</div>
+        <div id="eglenceli-ogrenme" class="submenu">
+          <a href="fark-avcisi.html">Fark Avcısı</a>
+          <a href="dogru-mu-yanlis-mi.html">Doğru Mu Yanlış Mı?</a>
+          <a href="rubi-mini-macera.html">Rubi İle Mini Macera</a>
+          <a href="cantauygunmu.html">Çanta Ustası</a>
+          <a href="guvenli-mi.html">Güvenli Mi Değil Mi?</a>
+          <a href="kahramanin-gunlugu.html">Kahramanın Günlüğü</a>
+        </div>
+
+        <div class="menu-header" onclick="toggleSubMenu('ogretmen-ve-aile-kosesi')">Öğretmen & Aile Köşesi</div>
+        <div id="ogretmen-ve-aile-kosesi" class="submenu">
+          <a href="ogretmen-aile-kosesi.html">Nelere Dikkat Etmelidir?</a>
+          <a href="../yorumYap.html">Yorumlar</a>
+        </div>
+
+        <div class="menu-header" onclick="toggleSubMenu('hakkimizda')">Hakkımızda</div>
+        <div id="hakkimizda" class="submenu">
+          <a href="hakkimizda.html">Hakkımızda</a>
+        </div>
+      </div>
+
+     
+      <div class="content">
+        <h2>RUBİ İLE MİNİ MACERA: "Rubi'nin Sarsıntılı Macerası"</h2>
+    
+        <main>
+      <div style="text-align: center; margin-bottom: 20px;">
+        <img src="resimler/duzrakun (2).png" alt="Rubi" class="rubi-image">
+
+        </div>
+        <div class="talk-box1">
+          <div class="answer-bubble1">Hazır mısın? Şimdi sana yer sallansa bile paniğe kapılmadan nasıl kahraman olunur, onu anlatacağım! Hadi gel, benimle bu sarsıntılı maceraya atıl!</div>
+        </div>
+
+                <div class="spacer"></div>
+        </main>
+       
+        <div class="spacer"></div>
+
+       
+        <div class="story-box">
+          <p style="color: #4c31d2;"><strong>Rubi’nin Sarsıntılı Macerası</strong></p>
+         
+
+
+          <p style="color: #db4b09;"><strong>1. Bölüm: Ormanın En Meraklı Rakunu</strong></p>
+          <p>Ormanın bir köşesinde, minik patileriyle her şeyi kurcalayan, gözleri merakla parlayan bir rakun yaşardı. Adı Rubi’ydi. Rubi sadece parlak nesneleri değil, bilgi toplamayı da çok severdi. Kütüphane ağacının altında bulduğu kitapları okur, yaşlı kaplumbağa Tosi’ye türlü sorular sorardı.
+
+Bir gün Tosi, Rubi’ye bakıp gülümsedi:
+“Rubi, bilgi peşinde koşmak güzel ama bugün sana anlatmam gereken çok önemli bir konu var. Hazır mısın?”
+Rubi heyecanla kulaklarını diktikten sonra, “Her zamanki gibi hazırım!” dedi.
+
+Tosi ciddi bir sesle konuşmaya başladı:
+“Depremler.”
+
+</p>
+
+
+
+          <p style="color: #db4b09;"><strong>2. Bölüm: Yerin Altındaki Dans</strong></p>
+          <p>Rubi şaşırmıştı.
+“Deprem mi? O da ne?”
+
+Tosi bastonunu yere vurdu.
+“Deprem, yer kabuğundaki çatlakların aniden hareket etmesiyle olur. Yani yerin altındaki dev levhalar dans edince, yer sarsılır!”
+
+Rubi'nin gözleri büyüdü.
+“Dans eden taşlar mı? Bu kulağa hem eğlenceli hem korkutucu geliyor!”
+
+Tosi güldü. “Evet, biraz öyle. Ama eğer hazırlanırsak, bu dans bizi üzemez.”
+
+Rubi bir karar verdi: Bu konuyu daha derinlemesine araştıracaktı!</p>
+
+
+
+          <p style="color: #db4b09;"><strong>3. Bölüm: Sarsıntı Simülatörü ve İlk Deneyim</strong></p>
+          <p>Ertesi gün Rubi, Orman Bilim Merkezi’ne gitti. Zeki sincap Profesör Fındık’la tanıştı.
+“Profesör, bana depremi öğretir misiniz?”
+Fındık gözlüklerini düzeltti, “Memnuniyetle! Hadi önce sarsıntı simülatörüne bin!”
+
+Rubi, tahtadan yapılmış küçük bir evin içine girdi. Fındık bir düğmeye bastı.
+Ev bir anda hafifçe sallanmaya başladı, sonra daha da güçlü…
+
+“Sallanınca hemen panikleme! Önce diz çök, başını koru, tutun!” dedi Fındık.
+
+Rubi refleksle diz çöktü, minik sırt çantasını başına aldı ve masanın ayağına tutundu.
+Simülasyon durduğunda Fındık başını salladı:
+“Mükemmel! Şimdi sıra gerçek hazırlıklarda.”</p>
+
+
+
+
+          <p style="color: #db4b09;"><strong>4. Bölüm: Acil Çanta Görevi</strong></p>
+          <p>Profesör Fındık, Rubi’ye bir görev verdi:
+“Kendi acil durum çantanı hazırla. Yarın sabah kontrol edeceğim!”
+
+Rubi hemen evine döndü. Minik sırt çantasına şunları koydu:
+
+Su şişesi
+
+Konserve meyve
+
+Fener ve yedek piller
+
+Küçük ilk yardım kiti
+
+Battaniye
+
+Annesinin fotoğrafı
+
+Bir düdük
+
+Mini oyun kitabı
+
+Ertesi sabah Fındık çantayı kontrol etti.
+“Mükemmel Rubi! Ama içine biraz da kuru meyve ve bir yedek tişört eklersen harika olur.”
+
+Rubi listeye yenilerini ekledi ve not aldı: “Hazırlıklı olmak = Güvende olmak!”</p>
+
+
+
+
+          <p style="color: #db4b09;"><strong>5. Bölüm: Sarsıntılı Yarış</strong></p>
+          <p>Bir hafta sonra, Orman Okulu “Depreme Hazırlık Günü” düzenledi. Öğrenciler çeşitli yarışlara katıldı.
+
+Rubi’nin takımı “Sarsılmazlar” adını aldı. Yarışmalardan biri “Tahliye Planı Koşusu”ydu. Her ekip, sınıftan güvenli bir şekilde çıkış yolunu en hızlı şekilde bulmalıydı.
+
+Rubi haritaya bakıp bağırdı:
+“Camdan uzak durun! Duvar boyunca ilerleyin, sonra yeşil noktaya!”
+
+Takımı tam puan aldı. Tosi gururla izledi:
+“Rubi, bilgiyle cesaret birleşince işte böyle harika sonuçlar olur!”</p>
+
+
+
+          <p style="color: #db4b09;"><strong>6. Bölüm: Ormanda Gerçek Bir Sarsıntı</strong></p>
+          <p>Gece geç saatlerde Rubi, bir anda uyanıverdi. Yatak hafifçe sallanıyordu. Kalbi hızla atmaya başladı. Ama paniklemedi.
+
+“Hadi Rubi, öğrendiklerini hatırla!” dedi içinden.
+
+Yatağının yanındaki sırt çantasını aldı, küçük masa altına girdi, başını korudu, bekledi. Sallantı durunca dışarı çıktı ve annesini kontrol etti.
+
+“Anne! Acil çantam burada, fenerimiz de hazır!”
+Annesi şaşırmıştı:
+“Aferin Rubi! Çok iyi davrandın!”
+
+Rubi komşularını kontrol etmeye koştu. Ormanda küçük bir panik vardı ama zarar azdı. Ve en hazırlıklı olan kimdi dersiniz?
+
+Tabii ki Rubi!</p>
+
+
+
+
+          <p style="color: #db4b09;"><strong>7. Bölüm: Ormanın Deprem Kahramanı</strong></p>
+          <p>Ertesi sabah Orman Belediye Başkanı Bay Baykuş, halka konuşma yaptı:
+“Dün geceki hafif deprem, hazırlıklı olmanın önemini gösterdi. Ve Rubi, bize bunun en güzel örneğini sundu.”
+
+Rubi utangaçça kuyruğunu kıvırdı ama gurur doluydu.
+
+“O yüzden onu Orman'ın Deprem Kahramanı ilan ediyoruz!”
+
+Tüm orman Rubi’yi alkışladı. Rubi bir adım öne çıkıp konuştu:
+“Arkadaşlar, önemli olan korkmak değil, bilinçli olmak. Bilirsek, güvende oluruz. Hazırlık her şeydir!”</p>
+
+
+
+
+          <p style="color: #db4b09;"><strong>8. Bölüm: Rubi’nin Deprem Kulübü</strong></p>
+          <p>O günden sonra Rubi, “Rubi ile Depreme Hazırlan” adlı bir kulüp kurdu. Her hafta deprem tatbikatları, bilgi yarışmaları, acil çanta atölyeleri düzenledi.
+
+Minik fareler bile deprem anında ne yapacaklarını ezbere öğrendi.
+
+Ve her şey Rubi’nin bir gün merak edip “Deprem nedir?” diye sormasıyla başlamıştı.</p>
+
+
+
+           <p style="color: #4c31d2;"><strong>-SON-</strong></p>
+
+        </div>
+
+       
+        <div class="button-group">
+          <button class="btn-back" onclick="history.back()">⬅️ Geri Dön</button>
+          <button class="btn-complete" onclick="markAsCompleted(this)">Tamamlandı</button>
+          <button class="btn-next" onclick="window.location.href='../cantauygunmu.html'">➡️ İlerle</button>
+        </div>
+
+
+
+    </main>
+
+        <footer>
+     <p> Rubi İle Depreme Hazırlan, çocuklara depremi öğretmek için hazırlanmış eğitici bir web sitesidir. Amacımız, deprem öncesinde, anında ve sonrasında doğru hareket etmeyi eğlenceli ve anlaşılır bir şekilde anlatmaktır.</p>
+
+     <p>Bu sitede yer alan içerikler, uzun araştırmalar doğrultusunda çocuklara uygun olarak sadeleştirilmiştir.</p>
+
+     <p>Sitemiz, çocukların afet bilincini geliştirmesi için güvenli ve eğitici içerikler sunar. Lütfen siz de çocuklarınızla birlikte içerikleri keşfedin!</p>
+        <div class="spacer"></div>
+
+     <p>Bize yazmak istersen: bilgi@rubiiledepremehazırlan.com</p>
+        <div class="spacer"></div>
+     <p>Bizi sosyal medyada takip edin:  </p>
+
+     <p>📘 Facebook /rubiiledepremehazırlan</p>
+     <p>📸 Instagram @rubiiledepremehazırlan</p>
+     <p>🎥 YouTube /rubiiledepremehazırlan</p>
+           <div class="spacer"></div>
+     <p>© 2025 Rubi İle Depreme Hazırlan. Tüm hakları saklıdır. İçerikler izinsiz kopyalanamaz veya çoğaltılamaz.</p>
+    </footer>
+  </div>
+
+  <script>
+    function markAsCompleted(button) {
+      button.innerHTML = 'Tamamlandı ✅';
+      button.style.backgroundColor = '#00b894';
+      button.disabled = true;
+    }
+  </script>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

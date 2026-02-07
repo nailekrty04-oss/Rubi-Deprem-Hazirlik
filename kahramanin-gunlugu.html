@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Rubi ile Depreme Hazırlan - Kahramanın Günlüğü</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .custom-font {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+
+    #writingArea {
+      display: none;
+      margin-top: 20px;
+    }
+
+    .story-entry {
+      background-color: #ffeaa7;
+      border-left: 4px solid #f1c40f;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      font-size: 16px;
+      position: relative;
+    }
+
+    .delete-btn {
+      position: absolute;
+      top: 5px;
+      right: 10px;
+      background-color: transparent;
+      color: red;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    textarea {
+      width: 100%;
+      height: 120px;
+      resize: none;
+      font-family: 'Comic Sans MS';
+      font-size: 16px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    input[type="text"] {
+      font-family: 'Comic Sans MS';
+      font-size: 16px;
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    button.btn-complete {
+      background-color: #0984e3;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button.btn-reset {
+      background-color: #d63031;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+
+    .my-stories {
+      margin-top: 20px;
+    }
+
+    .talk-box1 {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      width: 100%;
+    }
+
+    .answer-bubble1 {
+      padding: 15px 20px;
+      border-radius: 20px;
+      font-size: 20px;
+      line-height: 1.4;
+      position: relative;
+      word-wrap: break-word;
+      max-width: 70%;
+      width: auto;
+      align-self: flex-start;
+      background-color: #0984e3;
+      color: white;
+      float: left;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .rubi-image {
+      width: 300px;
+      height: 387px;
+      margin: 0 auto;
+      display: block;
+      border-radius: 10px;
+      float: left;
+    }
+
+    .username-display {
+      font-size: 20px;
+      font-weight: bold;
+      color: #2d3436;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>Rubi ile Depreme Hazırlan - KAHRAMANIN GÜNLÜĞÜ: "Deprem Günlüğüm"</header>
+  <main>
+    
+      <div id="side-menu" class="menu">
+        <div class="menu-header" onclick="toggleSubMenu('anasayfa')">Ana Sayfa</div>
+        <div id="anasayfa" class="submenu">
+          <a href="../index.html">Anasayfa</a>
+        </div>
+
+        <div class="menu-header" onclick="toggleSubMenu('deprem-hakkinda')">Deprem Hakkında</div>
+        <div id="deprem-hakkinda" class="submenu">
+          <a href="../dep-nedir.html">Deprem Nedir?</a>
+          <a href="#">Depreme Hazırlık</a>
+          <a href="../dep-sirasinda.html">Deprem Sırasında Neler Yapmalıyız?</a>
+          <a href="../dep-sonrasinda.html">Deprem Sonrasında Neler Yapmalıyız?</a>
+        </div>
+
+        <div class="menu-header" onclick="toggleSubMenu('eglenceli-ogrenme')">Eğlenceli Öğrenme</div>
+        <div id="eglenceli-ogrenme" class="submenu">
+          <a href="#">Fark Avcısı</a>
+          <a href="../dogru-mu-yanlis-mi.html">Doğru Mu Yanlış Mı?</a>
+          <a href="../rubi-mini-macera.html">Rubi İle Mini Macera</a>
+          <a href="../cantauygunmu.html">Çanta Ustası</a>
+          <a href="../guvenli-mi.html">Güvenli Mi Değil Mi?</a>
+          <a href="../kahramanin-gunlugu.html">Kahramanın Günlüğü</a>
+        </div>
+
+
+                <div class="menu-header" onclick="toggleSubMenu('ogretmen-ve-aile-kosesi')">Öğretmen & Aile Köşesi</div>
+        <div id="ogretmen-ve-aile-kosesi" class="submenu">
+          <a href="ogretmen-aile-kosesi.html">Nelere Dikkat Etmelidir?</a>
+          <a href="../yorumYap.html">Yorumlar</a>
+        </div>
+
+        <div class="menu-header" onclick="toggleSubMenu('hakkimizda')">Hakkımızda</div>
+        <div id="hakkimizda" class="submenu">
+          <a href="../hakkimizda.html">Hakkımızda</a>
+        </div>
+      </div>
+
+
+  
+    <div class="content">
+      <h2>KAHRAMANIN GÜNLÜĞÜ: "Deprem Günlüğüm"</h2>
+
+      <div style="display: flex; align-items: flex-start;">
+        <main>
+      
+          <div style="text-align: center; margin-bottom: 20px;">
+            <img src="resimler/duzrakun (2).png" alt="Rubi" class="rubi-image">
+          </div>
+          <div class="talk-box1">
+            <div class="answer-bubble1" id="rubiSpeech">Bugün neler öğrendin? Hissettiklerini, düşündüklerini yazmak ister misin? Hadi gel, birlikte bir günlük oluşturalım! Unutma, kahramanlar yazmayı da sever!</div>
+          </div>
+          <div class="spacer"></div>
+        </main>
+
+      
+        <div style="width: 100%; max-width: 600px;">
+         
+          <div id="nameInputArea">
+            <label for="userName">İsmini Gir (en fazla 15 karakter):</label><br>
+            <input type="text" id="userName" maxlength="15" placeholder="Örn: Ali">
+            <button onclick="startWriting()">Başla</button>
+          </div>
+
+       
+          <div class="username-display" id="userDisplay" style="display: none;"></div>
+
+        
+          <div id="writingArea">
+            <label for="storyText">Hikâyeni yaz:</label>
+
+            <textarea id="storyText" class="custom-font" placeholder="Buraya yaz..." oninput="resetSaveButton()"></textarea>
+            <div class="spacer"></div>
+            <button class="btn-complete" onclick="saveStory()" id="saveButton">Kaydet</button>
+            <button class="btn-reset" onclick="resetPage()">Sıfırla</button>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="my-stories" id="myStories">
+        <h3>📚 Benim Hikâyem</h3>
+      </div>
+
+  
+      <div class="button-group">
+        <button onclick="history.back()">⬅️ Geri Dön</button>
+        <button onclick="window.location.href='ogretmen-aile-kosesi.html'">➡️ İlerle</button>
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<script>
+  
+  let username = "";
+
+  function getTurkishPossessive(name) {
+    const lastLetter = name.slice(-1).toLowerCase();
+    const vowels = ['a', 'e', 'ı', 'i', 'o', 'ö', 'u', 'ü'];
+    if (vowels.includes(lastLetter)) {
+      return `${name}'nin`;
+    } else {
+      return `${name}'un`;
+    }
+  }
+
+  function startWriting() {
+    const input = document.getElementById("userName");
+    username = input.value.trim();
+    if (!username) {
+      alert("Lütfen bir isim gir!");
+      return;
+    }
+
+    document.getElementById("nameInputArea").style.display = "none";
+    document.getElementById("writingArea").style.display = "block";
+    document.getElementById("userDisplay").innerText = `${getTurkishPossessive(username)} Günlüğü`;
+    document.getElementById("userDisplay").style.display = "block";
+    document.getElementById("rubiSpeech").innerText = username + ", bugün neler yaşadın? Anlat bana!";
+  }
+
+  function saveStory() {
+    const text = document.getElementById("storyText").value.trim();
+
+    if (!text) {
+      alert("Lütfen bir hikâye yaz!");
+      return;
+    }
+
+    const storiesDiv = document.getElementById("myStories");
+
+    const storyBox = document.createElement("div");
+    storyBox.className = "story-entry";
+
+    storyBox.innerHTML = `
+      <strong>${getTurkishPossessive(username)} Günlüğü</strong><br>
+      <em>${text}</em>
+      <button class="delete-btn" onclick="deleteStory(this)">❌</button>
+    `;
+
+    storiesDiv.appendChild(storyBox);
+
+   
+    const saveButton = document.getElementById("saveButton");
+    saveButton.innerText = "Kaydedildi ✅";
+    saveButton.style.backgroundColor = "#00b894";
+    saveButton.disabled = true;
+
+    
+    document.getElementById("storyText").value = "";
+
+  
+    const saved = JSON.parse(localStorage.getItem("userStories")) || [];
+    saved.push(storyBox.outerHTML);
+    localStorage.setItem("userStories", JSON.stringify(saved));
+  }
+
+
+  function resetSaveButton() {
+    const saveButton = document.getElementById("saveButton");
+
+    if (saveButton.innerText === "Kaydedildi ✅") {
+      saveButton.innerText = "Kaydet";
+      saveButton.style.backgroundColor = "#0984e3"; // Orijinal mavi
+      saveButton.disabled = false;
+    }
+  }
+
+  function deleteStory(button) {
+    if (!confirm("Bu hikâyeyi silmek istediğine emin misin?")) {
+      return;
+    }
+
+    const storyBox = button.closest(".story-entry");
+    storyBox.remove();
+
+    const storiesDiv = document.getElementById("myStories");
+    const updatedStories = Array.from(storiesDiv.querySelectorAll(".story-entry")).map(entry => entry.outerHTML);
+    localStorage.setItem("userStories", JSON.stringify(updatedStories));
+  }
+
+  function resetPage() {
+    if (confirm("Tüm içerikleri sıfırlamak istediğine emin misin?")) {
+      document.getElementById("writingArea").style.display = "none";
+      document.getElementById("nameInputArea").style.display = "block";
+      document.getElementById("userName").value = "";
+      document.getElementById("storyText").value = "";
+      document.getElementById("userDisplay").style.display = "none";
+      document.getElementById("myStories").innerHTML = "<h3>📚 Benim Hikâyem</h3>";
+      document.getElementById("rubiSpeech").innerText = "Bugün neler öğrendin? Hissettiklerini, düşündüklerini yazmak ister misin? Hadi gel, birlikte bir günlük oluşturalım! Unutma, kahramanlar yazmayı da sever!";
+      localStorage.removeItem("userStories");
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const saved = localStorage.getItem("userStories");
+    const storiesDiv = document.getElementById("myStories");
+
+    if (saved) {
+      storiesDiv.innerHTML = "<h3>📚 Benim Hikâyem</h3>" + JSON.parse(saved).join("");
+    }
+
+    const storedName = localStorage.getItem("username");
+    if (storedName) {
+      document.getElementById("nameInputArea").style.display = "none";
+      document.getElementById("writingArea").style.display = "block";
+      document.getElementById("userDisplay").innerText = `${getTurkishPossessive(storedName)} Günlüğü`;
+      document.getElementById("userDisplay").style.display = "block";
+      document.getElementById("rubiSpeech").innerText = storedName + ", bugün neler yaşadın? Anlat bana!";
+    }
+  });
+    function toggleSubMenu(id) {
+    const submenu = document.getElementById(id);
+    if (submenu.style.display === "block") {
+      submenu.style.display = "none";
+    } else {
+      
+      const allSubmenus = document.querySelectorAll(".submenu");
+      allSubmenus.forEach(sm => sm.style.display = "none");
+
+ 
+      submenu.style.display = "block";
+    }
+  }
+
+ 
+  document.addEventListener("DOMContentLoaded", function () {
+    const submenus = document.querySelectorAll(".submenu");
+    submenus.forEach(sm => sm.style.display = "none");
+  });
+
+</script>
+        <footer>
+     <p> Rubi İle Depreme Hazırlan, çocuklara depremi öğretmek için hazırlanmış eğitici bir web sitesidir. Amacımız, deprem öncesinde, anında ve sonrasında doğru hareket etmeyi eğlenceli ve anlaşılır bir şekilde anlatmaktır.</p>
+
+     <p>Bu sitede yer alan içerikler, uzun araştırmalar doğrultusunda çocuklara uygun olarak sadeleştirilmiştir.</p>
+
+     <p>Sitemiz, çocukların afet bilincini geliştirmesi için güvenli ve eğitici içerikler sunar. Lütfen siz de çocuklarınızla birlikte içerikleri keşfedin!</p>
+        <div class="spacer"></div>
+
+     <p>Bize yazmak istersen: bilgi@rubiiledepremehazırlan.com</p>
+        <div class="spacer"></div>
+     <p>Bizi sosyal medyada takip edin:  </p>
+
+     <p>📘 Facebook /rubiiledepremehazırlan</p>
+     <p>📸 Instagram @rubiiledepremehazırlan</p>
+     <p>🎥 YouTube /rubiiledepremehazırlan</p>
+           <div class="spacer"></div>
+     <p>© 2025 Rubi İle Depreme Hazırlan. Tüm hakları saklıdır. İçerikler izinsiz kopyalanamaz veya çoğaltılamaz.</p>
+    </footer>
+</body>
+</html>
